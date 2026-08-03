@@ -21,7 +21,7 @@ Bioinfo-Codereader 是一个基于大语言模型（LLM）的自动化代码解�
 
 1. **克隆仓库**
    ```bash
-   git clone https://github.com/zhihengxue18-del/Bioinfo-Codereader.git
+   git clone https://github.com/Zhiheng-Xue/Bioinfo-Codereader.git
    cd Bioinfo-Codereader
    ```
 
@@ -69,7 +69,7 @@ Bioinfo-Codereader 是一个基于大语言模型（LLM）的自动化代码解�
 
 ## 🤝 参与贡献
 
-欢迎提交 Issue 和 Pull Request 来完善这个工具！如果你有针对特定生信流程（如 m6A-seq、单细胞分析等）的系统提示词（System Prompt）优化建议，也非常欢迎分享。
+欢迎提交 Issue 和 Pull Request 来完善这个工具！如果你有针对特定生信流程（例如单细胞分析、RNA-seq 等）的系统提示词优化建议，也非常欢迎分享。
 
 ---
 
