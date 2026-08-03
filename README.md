@@ -26,9 +26,12 @@ Bioinfo-Codereader 是一个基于大语言模型（LLM）的自动化代码解�
    ```
 
 2. **安装依赖**
-   请确保您已安装 Python 环境，并安装所需的库（包括脚本中使用的 `litellm` 以及 Gemini 依赖）：
+   请确保您已安装 Python 环境，并安装所需的库（包括脚本中使用的 `litellm` 以及您选择的LLM的依赖库）：
    ```bash
-   pip install litellm google-generativeai
+   pip install litellm
+   pip install google-generativeai  # Gemini
+   pip install openai  # Chatgpt, Deepseek
+   ...
    ```
 
 ---
@@ -37,17 +40,18 @@ Bioinfo-Codereader 是一个基于大语言模型（LLM）的自动化代码解�
 
 1. **配置脚本**
    打开项目主脚本，在 `# ================= 配置区 =================` 中修改以下信息：
-   - `GEMINI_API_KEY`: 填入您的 Gemini API Key（或根据需求切换为 OpenAI、DeepSeek 等其他模型及相应的 Key）。
-   - `INPUT_FILES`: 填入您需要解析的生信脚本文件路径列表（例如 `['./scripts/deseq2_analysis.R', './scripts/fastqc.sh']`）。
+   - `MODEL_NAME`: 填入您选择的大模型名称（例如`['gemini/gemini-flash-latest', 'openai/gpt-4o', 'deepseek/deepseek-chat']`）。
+   - `GEMINI_API_KEY`: 填入您的 Gemini API Key（或根据需求切换为 OpenAI、DeepSeek 等其他模型相应的 Key）。
+   - `INPUT_FILES`: 填入您需要解析的生信代码文件路径列表（例如 `['./scripts/deseq2_analysis.Rmd', './scripts/fastqc.sh']`）。
    - `OUTPUT_FILE`: 指定生成的 HTML 文档保存路径（例如 `'./docs/GLORI_sgRNA_design.html'`）。
 
-2. **运行解析**
+3. **运行解析**
    ```bash
-   python main.py
+   python Bioinfo-Codereader.py
    ```
-   *(注：请将 main.py 替换为您的实际脚本文件名)*
+   *(注：可将 Bioinfo-Codereader.py 替换为您的实际脚本文件名)*
 
-3. **查看结果**
+4. **查看结果**
    解析完成后，直接在浏览器中打开生成的 `.html` 文件即可阅读详尽的生信代码说明文档。
 
 ---
