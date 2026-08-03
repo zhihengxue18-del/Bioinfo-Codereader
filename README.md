@@ -25,7 +25,7 @@
 
 ```bash
 git clone [https://github.com/zhihengxue18-del/Bioinfo-Codereader.git](https://github.com/zhihengxue18-del/Bioinfo-Codereader.git)
-cd bioinfo-script-parser
+cd Bioinfo-Codereader
 pip install google-generativeai
 ```
 
