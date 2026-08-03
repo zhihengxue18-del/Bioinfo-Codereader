@@ -40,7 +40,7 @@ Bioinfo-Codereader 是一个基于大语言模型（LLM）的自动化代码解�
 
 1. **配置脚本**
    打开项目主脚本，在 `# ================= 配置区 =================` 中修改以下信息：
-   - `MODEL_NAME`: 填入您选择的大模型名称（例如`['gemini/gemini-flash-latest', 'openai/gpt-4o', 'deepseek/deepseek-chat']`）。
+   - `MODEL_NAME`: 填入您选择的大模型名称（例如`'gemini/gemini-flash-latest'`, `'openai/gpt-4o'`, `'deepseek/deepseek-chat'`）。
    - `GEMINI_API_KEY`: 填入您的 Gemini API Key（或根据需求切换为 OpenAI、DeepSeek 等其他模型相应的 Key）。
    - `INPUT_FILES`: 填入您需要解析的生信代码文件路径列表（例如 `['./scripts/deseq2_analysis.Rmd', './scripts/fastqc.sh']`）。
    - `OUTPUT_FILE`: 指定生成的 HTML 文档保存路径（例如 `'./docs/GLORI_sgRNA_design.html'`）。
