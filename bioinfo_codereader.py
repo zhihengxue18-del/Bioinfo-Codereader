@@ -1,20 +1,22 @@
 import os
-import google.generativeai as genai 
+from litellm import completion
 
 # ================= 配置区 =================
-API_KEY = "YOUR_API_KEY_HERE"  # 请在此处替换为实际的 API Key
+MODEL_NAME = 'gemini/gemini-flash-latest'  # LiteLLM 的模型名称规范：通常包含服务商前缀（如 gemini/、openai/、deepseek/）
+# LiteLLM 自动从环境变量中读取对应服务商的 API Key。如果您想使用其他的大模型，只需换成对应的变量名，如 "OPENAI_API_KEY"
+os.environ["GEMINI_API_KEY"] = "YOUR_API_KEY_HERE"  # 请在此处替换为实际的 API Key
 
-genai.configure(api_key=API_KEY, transport="rest")
+# 【代理配置】
+# os.environ['HTTP_PROXY'] = 'http://127.0.0.1:7890'
+# os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:7890'
 
 INPUT_FILES = [
-    YOUR_INPUT_FILE_PATHS_HERE  # 请在此处替换为实际的输入文件路径列表
+    YOUR_INPUT_FILE_PATH_1, 
+    YOUR_INPUT_FILE_PATH_2,
+    YOUR_INPUT_FILE_PATH_3  # 请在此处替换为实际的输入文件路径列表
 ] 
 
 OUTPUT_FILE = YOUR_OUTPUT_FILE_PATH_HERE  # 请在此处替换为实际的输出 HTML 文件路径
-MODEL_NAME = "gemini-flash-latest"  # 可根据需要选择其他模型，如 "gemini-1.5" 或 "gemini-1.5-turbo" 
-
-generation_config = genai.types.GenerationConfig(temperature=0.2)
-
 # ==========================================
 
 # 将概述要求集成到系统提示词中，让模型在处理每个文件时首先输出 overview
@@ -37,17 +39,27 @@ system_instruction = '''你是一个资深的生物信息学专家。请对输�
 5. 在解释中，将重要的变量名、函数名或参数名使用 <strong><code class="param-highlight">参数名</code></strong> 包裹，方便用户识别。
 6. 除了概览区块的 <h2> 之外，不要自创 <h1> 标签，直接从上述的结构开始输出。'''
 
-model = genai.GenerativeModel(
-    model_name=MODEL_NAME,
-    system_instruction=system_instruction,
-    generation_config=generation_config
-)
 
 def analyze_full_file(file_content, file_name):
-    """直接对整份代码文件进行解析"""
-    user_prompt = f"当前解析的完整文件：{file_name}\n以下是脚本的所有代码：\n\n{file_content}"
-    response = model.generate_content(user_prompt)
-    return response.text.replace('```html', '').replace('```', '')
+    user_prompt = f"当前解析的文件：{file_name}\n以下是脚本的所有代码：\n\n{file_content}"
+    
+    # 组装为 OpenAI 风格的对话列表
+    messages = [
+        {"role": "system", "content": system_instruction},
+        {"role": "user", "content": user_prompt}
+    ]
+    
+    try:
+        response = completion(
+            model=MODEL_NAME,
+            messages=messages,
+            temperature=0.2
+        )
+        reply_text = response.choices[0].message.content
+        return reply_text.replace('```html', '').replace('```', '')
+    except Exception as e:
+        print(f"  ❌ 模型调用出现异常: {e}")
+        return f"<p style='color:red;'>⚠️ 模型调用解析出错：{e}</p>"
 
 def main():
     print("🚀 开始生成生信分析文档...")
@@ -57,7 +69,7 @@ def main():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生信分析流程交互式解析文档</title>
+    <title>生信代码解析文档</title>
     <!-- 引入 VS Code 风格的代码高亮 CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
     <style>
@@ -336,7 +348,6 @@ def main():
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as out_file:
         out_file.write(html_header)
         
-        # 移除了全局代码合并请求逻辑，直接逐个文件处理
         for file_path in INPUT_FILES:
             if not os.path.exists(file_path):
                 print(f"⚠️ 跳过不存在的文件：{file_path}")
@@ -356,7 +367,6 @@ def main():
             out_file.write(f"        <h1 class='file-title'>📜 脚本：<code>{file_name}</code></h1>\n")
             
             try:
-                # 此时 Gemini 会在分析内容的最顶端自动带上该文件的 overview-section
                 analysis_result = analyze_full_file(full_content, file_name)
                 out_file.write(f"        {analysis_result}\n")
                 print("  ✓ 解析完成")
@@ -368,7 +378,7 @@ def main():
 
         out_file.write(html_footer)
 
-    print(f"\n🎉 交互式解析文档生成完毕！请在浏览器中打开：{OUTPUT_FILE}")
+    print(f"\n🎉 解析文档生成完毕！请在浏览器中打开：{OUTPUT_FILE}")
 
 if __name__ == "__main__":
     main()
