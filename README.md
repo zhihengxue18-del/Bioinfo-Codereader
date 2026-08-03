@@ -24,21 +24,21 @@
 确保你的系统中已安装 Python 3.8 或更高版本。克隆本仓库后，安装必需的依赖库：
 
 ```bash
-git clone [https://github.com/你的用户名/bioinfo-script-parser.git](https://github.com/你的用户名/bioinfo-script-parser.git)
+git clone [https://github.com/zhihengxue18-del/Bioinfo-Codereader.git](https://github.com/zhihengxue18-del/Bioinfo-Codereader.git)
 cd bioinfo-script-parser
 pip install google-generativeai
 ```
 
 ### 2. API 密钥配置
 
-本工具依赖 AI API 进行代码解析。请通过设置环境变量的方式引入密钥：
+本工具依赖 AI API 进行代码解析。请在代码中赋予，或者通过设置环境变量的方式引入密钥：
 
 **Linux / macOS (Bash/Zsh):**
 
 Bash
 
 ```
-export GEMINI_API_KEY="你的_API_KEY"
+export GEMINI_API_KEY="你的_API_KEY"  # 以Gemini为例
 ```
 
 **Windows (PowerShell):**
@@ -49,7 +49,7 @@ PowerShell
 $env:GEMINI_API_KEY="你的_API_KEY"
 ```
 
-*如果你在受限网络环境下运行，可以在脚本的配置区取消代理设置的注释（`HTTP_PROXY` / `HTTPS_PROXY`）。*
+*如果你在受限网络环境下运行，可以在脚本的配置区增加代理设置（`HTTP_PROXY` / `HTTPS_PROXY`）。*
 
 ## 🚀 快速使用
 
